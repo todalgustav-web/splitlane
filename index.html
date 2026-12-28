@@ -1,0 +1,65 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Splitlane</title>
+<meta name="description" content="Endless first-person motorbike ride. Works offline and installs to your home screen.">
+<meta name="theme-color" content="#0b0c0d"><meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Splitlane"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:none}
+html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%;background:#0b0c0d;color:#fff;font-family:"Roboto Condensed","sans-serif-condensed",Roboto,-apple-system,"Helvetica Neue",Arial,sans-serif}
+canvas#c{position:absolute;inset:0;width:100%;height:100%}
+#hud,#menu,#over,#pause{position:absolute;inset:0;padding:max(16px,env(safe-area-inset-top)) max(28px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(28px,env(safe-area-inset-left))}
+.hide{display:none!important}
+#hud{pointer-events:none;color:#fff;text-shadow:0 0 3px rgba(0,0,0,.75),0 1px 10px rgba(0,0,0,.55)}
+#spd{font-size:15vmin;font-weight:700;line-height:.86;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+#spd small{font-size:4vmin;font-weight:400;letter-spacing:0;margin-left:.3em}
+#dist{font-size:5vmin;margin-top:1vmin;font-variant-numeric:tabular-nums}
+#tr{position:absolute;right:max(90px,calc(env(safe-area-inset-right) + 66px));top:max(16px,env(safe-area-inset-top));text-align:right}
+#score{font-size:8vmin;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+#combo{font-size:5vmin;color:#ff5a45;font-weight:700;height:6vmin}
+#msg{position:absolute;left:0;right:0;top:17vmin;text-align:center;font-size:6.4vmin;font-weight:700;opacity:0}
+#pb{position:absolute;pointer-events:auto;right:max(18px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));width:52px;height:52px;border:0;background:none;padding:12px}
+#pb i{display:block;height:28px;border:solid #fff;filter:drop-shadow(0 0 2px rgba(0,0,0,.8));border-width:0 8px;width:24px;margin:auto}
+#menu,#over,#pause{display:flex;flex-direction:column;justify-content:center;background:linear-gradient(90deg,rgba(9,10,11,.88),rgba(9,10,11,.6) 45%,rgba(9,10,11,0) 80%)}
+h1{font-size:19vmin;line-height:.9;font-weight:700;letter-spacing:-.035em;font-style:italic}
+h2{font-size:12vmin;line-height:1;letter-spacing:-.02em}
+p{font-size:max(15px,4.4vmin);margin-top:1.6vmin;color:#d5d8d9;max-width:32em}
+.row{display:flex;gap:12px;margin-top:4vmin;flex-wrap:wrap}
+.row button{font:inherit;font-size:max(16px,4.6vmin);color:#fff;background:rgba(255,255,255,.13);border:0;border-radius:10px;padding:0 22px;min-height:52px}
+.row button.go{background:#d3190e;font-weight:700;padding:0 40px}
+.row button:active{filter:brightness(1.4)}
+#st{display:grid;grid-template-columns:repeat(4,auto);gap:0 34px;justify-content:start;margin-top:3vmin}
+#st span{font-size:max(14px,3.8vmin);color:#b9bdbf}#st b{font-size:7.6vmin;font-variant-numeric:tabular-nums;grid-row:1}
+@media (orientation:portrait){
+#menu,#over,#pause{justify-content:flex-end;padding-bottom:max(56px,env(safe-area-inset-bottom));background:linear-gradient(0deg,rgba(9,10,11,.94),rgba(9,10,11,.78) 55%,rgba(9,10,11,.45) 88%,rgba(9,10,11,.1))}
+#hud,#tr,#pb{padding-top:max(28px,env(safe-area-inset-top))}#tr,#pb{top:0}#pb{height:72px;padding-top:max(26px,env(safe-area-inset-top))}
+#msg{top:24vmin}
+#menu .row{display:grid;grid-template-columns:1fr 1fr}#menu #play{grid-column:1/3}#menu .row button{padding:0 8px;min-height:48px}#st{gap:0 16px}#st b,#st span{white-space:nowrap}#st b{font-size:5vmin}#st span{font-size:13px}}
+#num{position:absolute;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));pointer-events:none;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;white-space:pre;color:#fff;background:rgba(0,0,0,.6);border-radius:8px;padding:5px 14px}#num:empty{display:none}#hud{display:none!important}.pf{white-space:pre-line}#md{font-weight:700;color:#fff}#menu .row{gap:10px}@media (orientation:portrait){#menu #oF:has(+ #oI.hide){grid-column:1/3}}
+#now{font-weight:700;color:#fff}#earn{font-weight:700;color:#ffd25e;font-size:max(18px,5vmin);white-space:pre-wrap}
+#shop{position:absolute;inset:0}#shop button{font:inherit;color:#fff;background:#2b2e31;border:0;border-radius:10px;min-height:48px;padding:0 16px;font-size:16px}#shop button.go{background:#d3190e;font-weight:700}#shop button:disabled{background:#212426;color:#a2a8ab}
+#shop header{position:absolute;left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));top:max(18px,env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:center;z-index:2}#coins{font-size:20px;font-weight:700;color:#ffd25e;font-variant-numeric:tabular-nums}
+#prev,#next{position:absolute;top:calc(47% - 62px);width:60px;height:50px;font-size:34px!important;padding:0!important;background:rgba(43,46,49,.7)!important;z-index:2}#prev{left:10px}#next{right:10px}
+#shop section{position:absolute;left:0;right:0;bottom:0;top:47%;background:#17191b;display:flex;flex-direction:column;padding:12px 16px max(14px,env(safe-area-inset-bottom))}
+#shop nav{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px}#shop nav .on{background:#e9ebec;color:#121416;font-weight:700}
+#panel{overflow-y:auto;flex:1;touch-action:pan-y}#panel *{touch-action:pan-y}#panel h3{font-size:26px;line-height:1.1}#panel p{font-size:15px;margin:4px 0 8px}
+.bar{display:grid;grid-template-columns:82px 1fr 70px;align-items:center;gap:10px;font-size:15px;height:27px}.bar i{height:8px;background:#303437;border-radius:4px;overflow:hidden}.bar b{display:block;height:100%;background:#e9ebec}.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.rt{font-size:17px;font-weight:700;margin:6px 0 10px}.big{width:100%;min-height:54px!important}
+.it{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-top:1px solid #2b2e31}.it strong{display:block;font-size:17px}.it span{display:block;font-size:14px;color:#b9bdbf}.it button{flex:none;min-width:104px}.it small{display:block;font-weight:400;font-size:12px}.it u{display:flex;gap:5px;margin-top:5px;text-decoration:none}.it s{width:26px;height:6px;border-radius:3px;background:#303437}.it s.f{background:#ffd25e}.lk strong{color:#9aa0a3}
+@media (orientation:landscape){#shop section{left:auto;top:0;width:min(46%,420px);padding-top:14px}#shop header{right:calc(min(46%,420px) + 16px)}#prev,#next{top:auto;bottom:18px}#next{right:calc(min(46%,420px) + 10px)}}
+@media (orientation:portrait){#menu .alt{background:rgba(255,255,255,.24)}}
+#off{font-size:14px;color:#b9bdbf}
+#inst{position:absolute;inset:0;z-index:5;background:rgba(9,10,11,.8);display:flex;align-items:flex-end;justify-content:center}#inst>div{background:#1b1e20;border-radius:16px 16px 0 0;padding:22px 24px max(24px,env(safe-area-inset-bottom));width:min(520px,100%)}#inst h2{font-size:26px}#inst ol{margin:14px 0 18px;padding-left:22px;font-size:17px;line-height:1.5}#inst li{margin-bottom:8px}#inst button{font:inherit;font-size:17px;width:100%;min-height:50px;border:0;border-radius:10px;background:#d3190e;color:#fff;font-weight:700}#inst svg{width:20px;height:20px;vertical-align:-4px;fill:none;stroke:#fff;stroke-width:1.8}
+</style></head><body><canvas id="c"></canvas>
+<div id="hud" class="hide"><div id="spd"><span>0</span><small>km/h</small></div><div id="dist"></div>
+<div id="tr"><div id="score">0</div><div id="combo"></div></div><div id="msg"></div>
+<button id="pb" aria-label="Pause"><i></i></button></div>
+<div id="num"></div><div id="menu"><h1>Splitlane</h1><p id="now"></p><p id="best"></p><p id="how"></p><p id="md"></p>
+<div class="row"><button class="go" id="play">Ride</button><button id="oG" class="alt"></button><button id="oR" class="alt"></button><button id="oS"></button><button id="oT"></button><button id="oW"></button><button id="oA"></button><button id="oF"></button><button id="oI" class="hide">Install app</button></div><p id="off" class="hide"></p></div>
+<div id="over" class="hide"><h2 id="ot">Crashed</h2><div id="st"></div><p class="pf" id="pf1"></p><p id="earn"></p><div class="row"><button class="go" id="again">Ride again</button><button id="toshop">Shop</button><button id="tomenu">Menu</button></div></div>
+<div id="shop" class="hide"><header><button id="back">Back</button><span id="coins"></span></header><button id="prev" aria-label="Previous bike">‹</button><button id="next" aria-label="Next bike">›</button><section><nav><button id="t_bikes">Bikes</button><button id="t_upgrades">Upgrades</button><button id="t_roads">Roads</button></nav><div id="panel"></div></section></div>
+<div id="inst" class="hide" role="dialog" aria-labelledby="it"><div><h2 id="it">Add to Home Screen</h2><ol id="is"></ol><button id="ic">Close</button></div></div>
+<div id="pause" class="hide"><h2>Paused</h2><p class="pf" id="pf2"></p><div class="row"><button class="go" id="res">Continue</button><button id="quit">Menu</button></div></div>
+<script src="game.js"></script><script src="pwa.js"></script></body></html>
