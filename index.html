@@ -37,7 +37,7 @@ p{font-size:max(15px,4.4vmin);margin-top:1.6vmin;color:#d5d8d9;max-width:32em}
 #hud,#tr,#pb{padding-top:max(28px,env(safe-area-inset-top))}#tr,#pb{top:0}#pb{height:72px;padding-top:max(26px,env(safe-area-inset-top))}
 #msg{top:24vmin}
 #menu .row{display:grid;grid-template-columns:1fr 1fr}#menu #play{grid-column:1/3}#menu .row button{padding:0 8px;min-height:48px}#st{gap:0 16px}#st b,#st span{white-space:nowrap}#st b{font-size:5vmin}#st span{font-size:13px}}
-#num{position:absolute;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));pointer-events:none;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;white-space:pre;color:#fff;background:rgba(0,0,0,.6);border-radius:8px;padding:5px 14px}#num:empty{display:none}#hud{display:none!important}.pf{white-space:pre-line}#md{font-weight:700;color:#fff}#menu .row{gap:10px}@media (orientation:portrait){#menu #oF:has(+ #oI.hide){grid-column:1/3}}
+#hud{display:none!important}#menu .row{gap:10px}@media (orientation:portrait){#menu #oF:has(+ #oI.hide){grid-column:1/3}}
 #now{font-weight:700;color:#fff}#earn{font-weight:700;color:#ffd25e;font-size:max(18px,5vmin);white-space:pre-wrap}
 #shop{position:absolute;inset:0}#shop button{font:inherit;color:#fff;background:#2b2e31;border:0;border-radius:10px;min-height:48px;padding:0 16px;font-size:16px}#shop button.go{background:#d3190e;font-weight:700}#shop button:disabled{background:#212426;color:#a2a8ab}
 #shop header{position:absolute;left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));top:max(18px,env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:center;z-index:2}#coins{font-size:20px;font-weight:700;color:#ffd25e;font-variant-numeric:tabular-nums}
@@ -56,10 +56,10 @@ p{font-size:max(15px,4.4vmin);margin-top:1.6vmin;color:#d5d8d9;max-width:32em}
 <div id="hud" class="hide"><div id="spd"><span>0</span><small>km/h</small></div><div id="dist"></div>
 <div id="tr"><div id="score">0</div><div id="combo"></div></div><div id="msg"></div>
 <button id="pb" aria-label="Pause"><i></i></button></div>
-<div id="num"></div><div id="menu"><h1>Splitlane</h1><p id="now"></p><p id="best"></p><p id="how"></p><p id="md"></p>
+<div id="menu"><h1>Splitlane</h1><p id="now"></p><p id="best"></p><p id="how"></p>
 <div class="row"><button class="go" id="play">Ride</button><button id="oG" class="alt"></button><button id="oR" class="alt"></button><button id="oS"></button><button id="oT"></button><button id="oW"></button><button id="oA"></button><button id="oF"></button><button id="oI" class="hide">Install app</button></div><p id="off" class="hide"></p></div>
-<div id="over" class="hide"><h2 id="ot">Crashed</h2><div id="st"></div><p class="pf" id="pf1"></p><p id="earn"></p><div class="row"><button class="go" id="again">Ride again</button><button id="toshop">Shop</button><button id="tomenu">Menu</button></div></div>
+<div id="over" class="hide"><h2 id="ot">Crashed</h2><div id="st"></div><p id="earn"></p><div class="row"><button class="go" id="again">Ride again</button><button id="toshop">Shop</button><button id="tomenu">Menu</button></div></div>
 <div id="shop" class="hide"><header><button id="back">Back</button><span id="coins"></span></header><button id="prev" aria-label="Previous bike">‹</button><button id="next" aria-label="Next bike">›</button><section><nav><button id="t_bikes">Bikes</button><button id="t_upgrades">Upgrades</button><button id="t_roads">Roads</button></nav><div id="panel"></div></section></div>
 <div id="inst" class="hide" role="dialog" aria-labelledby="it"><div><h2 id="it">Add to Home Screen</h2><ol id="is"></ol><button id="ic">Close</button></div></div>
-<div id="pause" class="hide"><h2>Paused</h2><p class="pf" id="pf2"></p><div class="row"><button class="go" id="res">Continue</button><button id="quit">Menu</button></div></div>
+<div id="pause" class="hide"><h2>Paused</h2><div class="row"><button class="go" id="res">Continue</button><button id="quit">Menu</button></div></div>
 <script src="game.js"></script><script src="pwa.js"></script></body></html>

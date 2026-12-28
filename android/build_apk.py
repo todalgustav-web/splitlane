@@ -5,7 +5,7 @@ Needs: pip install pillow cryptography
 The signing key is read from SPLITLANE_KEY (default android/splitlane-key.pem). It is created if missing.
 Keep it private and backed up: an update only installs over an app signed with the same key."""
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PKG='com.splitlane.ride';VC,VN=13,'3.2';OUT=os.path.join(ROOT,'android','Splitlane.apk')
+PKG='com.splitlane.ride';VC,VN=14,'3.3';OUT=os.path.join(ROOT,'android','Splitlane.apk')
 le=struct.pack
 # ---------- icon ----------
 def icon():

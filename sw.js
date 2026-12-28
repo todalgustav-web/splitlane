@@ -1,5 +1,5 @@
 /* Offline cache. VERSION is written by tools/stamp.py, so every release gets its own cache. */
-const VERSION='2a51eb85bd';
+const VERSION='660ffa7962';
 const NAME='splitlane-'+VERSION;
 const FILES=['./','index.html','game.js','pwa.js','manifest.webmanifest','icons/apple-touch-icon.png','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png'];
 self.addEventListener('install',e=>e.waitUntil(
